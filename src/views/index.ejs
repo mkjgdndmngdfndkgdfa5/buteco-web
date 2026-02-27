@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buteco - Painel de Influencers</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Buteco Influencers</div>
+    <div class="navbar-menu">
+      <% if (user) { %>
+        <span class="navbar-item">Olá, <%= user.username %></span>
+        <a href="/logout" class="navbar-item">Sair</a>
+      <% } else { %>
+        <a href="/login" class="navbar-item">Entrar com Discord</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Bem-vindo ao Buteco!</h1>
+    <p>Painel de gerenciamento de influencers para Discord</p>
+    
+    <% if (user) { %>
+      <p>Autenticado como <strong><%= user.username %></strong></p>
+      <a href="/dashboard" class="btn btn-primary">Ir para Dashboard</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-primary">Conectar com Discord</a>
+    <% } %>
+  </div>
+</body>
+</html>

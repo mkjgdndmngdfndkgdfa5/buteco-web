@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar <%= guild.name %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Buteco - <%= guild.name %></div>
+    <div class="navbar-menu">
+      <span class="navbar-item"><%= user.username %></span>
+      <a href="/dashboard" class="navbar-item">Voltar</a>
+      <a href="/logout" class="navbar-item">Sair</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Gerenciar <%= guild.name %></h1>
+    
+    <section class="influencers-section">
+      <h2>Influencers</h2>
+      <% if (influencers && influencers.length > 0) { %>
+        <table class="influencers-table">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>ID de Influencer</th>
+              <th>Data de Criação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% influencers.forEach(inf => { %>
+              <tr>
+                <td><%= inf.username %></td>
+                <td><%= inf.id %></td>
+                <td><%= new Date(inf.created_at * 1000).toLocaleDateString('pt-BR') %></td>
+                <td>
+                  <a href="#" class="btn btn-small">Ver Detalhes</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>Nenhum influencer registrado neste servidor.</p>
+      <% } %>
+    </section>
+  </div>
+</body>
+</html>

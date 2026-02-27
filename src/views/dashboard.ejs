@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Buteco</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">Buteco Dashboard</div>
+    <div class="navbar-menu">
+      <span class="navbar-item">Usuário: <%= user.username %></span>
+      <a href="/logout" class="navbar-item">Sair</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Meus Servidores</h1>
+    
+    <% if (guilds.length > 0) { %>
+      <div class="guild-list">
+        <% guilds.forEach(guild => { %>
+          <div class="guild-card">
+            <h3><%= guild.name %></h3>
+            <p>ID: <%= guild.id %></p>
+            <a href="/manage/<%= guild.id %>" class="btn btn-primary">Gerenciar</a>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p>Nenhum servidor encontrado. Adicione o bot ao seu servidor e volte.</p>
+    <% } %>
+  </div>
+</body>
+</html>
